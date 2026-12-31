@@ -1,6 +1,6 @@
-# TankGo (.tgo) para Visual Studio Code
+# 🚀 TankGo (.tgo) para Visual Studio Code
 
-Extensión oficial de **TankGo** conectada directamente al intérprete Python `tankgo.py`.
+Extensión oficial de **TankGo** impulsada por **JavaScript**, un lenguaje de código simple, directo y estrictamente atento a las mayúsculas y minúsculas (*case-sensitive*).
 
 ## Reglas estrictas del lenguaje
 1. Todo programa inicia con `Start tank;`.
@@ -8,10 +8,9 @@ Extensión oficial de **TankGo** conectada directamente al intérprete Python `t
 3. Todos los comandos comienzan con **Mayúscula** (`Put`, `Question`, `Create var`, `Save`, `Encrypt`, `Decrypt`, `Make a tanker`, `Copy`, `Print`, `Fabric a image or text`, `Webvisor`).
 4. Todos los textos literales (comillas, `Question`, botones, rutas, `{...}`) deben ir **solo en minúsculas**.
 
-## Requisitos opcionales de Python
-```bash
-pip install cryptography pillow pywebview
-```
+## Requisitos
+- **Visual Studio Code** (para la extensión `.tgo` y la ejecución integrada).
+- **Node.js** *(opcional, si deseas ejecutar archivos `.tgo` directamente desde la terminal fuera de VS Code)*.
 
 ## 1. Probar la extensión en VS Code
 ```bash
@@ -22,9 +21,9 @@ Presiona **F5** (ya incluye `.vscode/launch.json`). En la ventana nueva de VS Co
 - Si usas **Ctrl+N**, al escribir `Start tank;` en la primera línea o guardar como `.tgo`, VS Code cambia automáticamente de **Plain Text** a **TankGo**.
 - Ejecuta el archivo con **Ctrl+Alt+R** (o el botón de reproducir arriba a la derecha).
 
-## 2. Ejecutar directo desde terminal
+## 2. Ejecutar directo desde terminal (con Node.js)
 ```bash
-python tankgo.py ejemplos/saludo.tgo
+node tankgo.js ejemplos/saludo.tgo
 ```
 
 ## 3. Instalarla para siempre (.vsix) y publicar
@@ -32,6 +31,8 @@ Si solo abres la carpeta sin F5 o sin instalar el `.vsix`, VS Code tratará los 
 ```bash
 npm install -g @vscode/vsce
 vsce package
-code --install-extension tankgo-0.1.0.vsix
-vsce publish
+code --install-extension tankgo-0.0.1.vsix
 ```
+
+---
+Creado por [@ozjeronimo7-cyber](https://github.com)
