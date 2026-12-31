@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TankGo",
+  "scopeName": "source.tankgo",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#header"
+    },
+    {
+      "include": "#commands"
+    },
+    {
+      "include": "#clauses"
+    },
+    {
+      "include": "#writed"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.tankgo",
+          "match": "(?<!:)//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.tankgo",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "invalid.illegal.uppercase.tankgo",
+              "match": "[A-ZÁÉÍÓÚÑÜ]+"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.tankgo",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "invalid.illegal.uppercase.tankgo",
+              "match": "[A-ZÁÉÍÓÚÑÜ]+"
+            }
+          ]
+        }
+      ]
+    },
+    "header": {
+      "patterns": [
+        {
+          "name": "keyword.control.header.tankgo",
+          "match": "Start tank;"
+        }
+      ]
+    },
+    "commands": {
+      "patterns": [
+        {
+          "name": "support.function.tankgo",
+          "match": "\\b(Fabric a image or text|In the central of app;|Make a tanker|Found a image|Pronto a image;|Pronto a text;|Add a Web;|Create var;|Create var|Spawn in;|Webvisor|Question|Encrypt|Decrypt|Copy|Print|Save|Put)\\b"
+        }
+      ]
+    },
+    "clauses": {
+      "patterns": [
+        {
+          "name": "keyword.control.tankgo",
+          "match": "(-\\s*End\\s*-|\\b(?:Or else|Or|If|Code)\\b)"
+        }
+      ]
+    },
+    "writed": {
+      "patterns": [
+        {
+          "name": "variable.language.tankgo",
+          "match": "\\bwrited\\b"
+        }
+      ]
+    }
+  }
+}

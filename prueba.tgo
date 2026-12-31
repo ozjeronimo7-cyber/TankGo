@@ -1,0 +1,12 @@
+Start tank;(
+    Put("hola mundo!")
+    Question("cuantos años tienes?")
+    If writed (999)
+    Put("eres immortal?")
+    -End-
+    Or writed (13)
+    Put("ok")
+    -End-
+    Or else writed something
+    Put("ok")
+(

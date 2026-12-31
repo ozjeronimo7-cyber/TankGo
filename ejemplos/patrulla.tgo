@@ -1,0 +1,34 @@
+// TankGo — Patrulla y disparo automático
+// Usa := para declarar variables rápidas, igual que en Go.
+
+const lado = 150
+rondas := 3
+
+fn asegurarBlanco() {
+  distancia := radar()
+  if distancia > 0 {
+    print("Contacto detectado a", distancia, "m")
+    aim(enemyX(), enemyY())
+    fire(1.0)
+    return true
+  }
+  return false
+}
+
+print("Iniciando patrulla TankGo...")
+color("#f59e0b")
+
+for r := 1; r <= rondas; r += 1 {
+  print("Ronda", r, "de", rondas)
+
+  repeat 4 {
+    move(lado)
+    aim(enemyX(), enemyY())
+    fire(0.9)
+    turn(90)
+    asegurarBlanco()
+  }
+}
+
+shield(true)
+print("Patrulla completada. Energía restante:", energy())

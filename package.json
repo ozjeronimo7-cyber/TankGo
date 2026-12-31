@@ -1,0 +1,92 @@
+{
+  "name": "tankgo",
+  "displayName": "TankGo Language",
+  "description": "Resaltado de sintaxis estricto (Start tank;, comandos en Mayúscula, textos en minúscula), diagnósticos en vivo, hover y ejecución con tankgo.py.",
+  "version": "0.1.0",
+  "publisher": "tu-usuario",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:tankgo",
+    "onCommand:tankgo.newFile",
+    "onCommand:tankgo.runFile"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "tankgo",
+        "aliases": [
+          "TankGo",
+          "tankgo",
+          "tgo"
+        ],
+        "extensions": [
+          ".tgo"
+        ],
+        "filenamePatterns": [
+          "*.tgo"
+        ],
+        "firstLine": "^\\s*Start tank;",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configurationDefaults": {
+      "files.associations": {
+        "*.tgo": "tankgo"
+      }
+    },
+    "grammars": [
+      {
+        "language": "tankgo",
+        "scopeName": "source.tankgo",
+        "path": "./syntaxes/tankgo.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "tankgo",
+        "path": "./snippets/tankgo.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "tankgo.newFile",
+        "title": "TankGo: Nuevo archivo (.tgo)"
+      },
+      {
+        "command": "tankgo.runFile",
+        "title": "TankGo: Ejecutar con tankgo.py",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "tankgo.runFile",
+          "when": "editorLangId == tankgo",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tankgo.newFile",
+        "key": "ctrl+alt+n",
+        "mac": "cmd+alt+n"
+      },
+      {
+        "command": "tankgo.runFile",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorLangId == tankgo"
+      }
+    ]
+  }
+}

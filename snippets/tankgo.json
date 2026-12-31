@@ -1,0 +1,69 @@
+{
+  "Programa TankGo": {
+    "prefix": "start",
+    "body": [
+      "Start tank; (",
+      "\tPut(\"${1:hola mundo}\")",
+      "("
+    ],
+    "description": "Estructura obligatoria Start tank; ( ... ("
+  },
+  "Question interactivo": {
+    "prefix": "question",
+    "body": [
+      "Question(\"${1:escribe un numero}\")",
+      "If writed (${2:999}):",
+      "\tPut(\"${3:eres immortal?}\")",
+      "-End-",
+      "Or writed (${4:13}):",
+      "\tPut(\"${5:ok}\")",
+      "-End-",
+      "Or else writed something;",
+      "\tPut(\"${6:otro valor}\")",
+      "-End-"
+    ],
+    "description": "Pregunta al usuario y evalúa opciones cerradas con -End-"
+  },
+  "Create var": {
+    "prefix": "createvar",
+    "body": [
+      "Create var;{",
+      "\t${1:nombre} = writed",
+      "\tIf in writed have a text Save ${1:nombre}",
+      "\tOr in writed dont have a text Put(\"no hay texto\")",
+      "\tOr else (\"no se ha encontrado la variable\")",
+      "}"
+    ],
+    "description": "Declara y valida una variable con writed"
+  },
+  "Encrypt archivo": {
+    "prefix": "encrypt",
+    "body": [
+      "Encrypt(\"${1:nota.txt}\") as (\"${2:.tka}\") Code(\"${3:clave}\")",
+      "\tIf found archive; Encrypt",
+      "\tIf dont found archive Put(\"no se encontro\")"
+    ],
+    "description": "Cifra archivo con AES + PBKDF2"
+  },
+  "Decrypt archivo": {
+    "prefix": "decrypt",
+    "body": [
+      "Decrypt(\"${1:nota.tka}\") Code(\"${2:clave}\")",
+      "\tIf found archive; Decrypt",
+      "\tIf dont found archive Put(\"no se encontro\")",
+      "\tIf wrong code Put(\"clave incorrecta\")"
+    ],
+    "description": "Descifra archivo restaurando su nombre original"
+  },
+  "Make a tanker GUI": {
+    "prefix": "tanker",
+    "body": [
+      "Make a tanker(",
+      "\tbackground {${1:#0f172a}.}",
+      "\tbutton{${2:aceptar}}; If touched Put(\"${3:pulsado}\")",
+      "\tFound a image(\"${4:logo.png}\") Spawn in; {${5:center}}",
+      "("
+    ],
+    "description": "Crea ventana GUI con tkinter + Pillow"
+  }
+}
