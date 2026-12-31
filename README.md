@@ -1,3 +1,4 @@
+<img width="800" height="428" alt="winforms-VisualStudioCode2026-12-3112-11-11-ezgif com-optimize" src="https://github.com/user-attachments/assets/7d334e8c-b2ab-4f3b-96fe-b6b364ea0129" />
 # 🚀 TankGo (.tgo) para Visual Studio Code
 
 Extensión oficial de **TankGo** impulsada por **JavaScript**, un lenguaje de código simple, directo y estrictamente atento a las mayúsculas y minúsculas (*case-sensitive*).
